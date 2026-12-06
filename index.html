@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#3b1f12" />
+    <meta
+      name="description"
+      content="Çevrimdışı yapay zekaya karşı Klasik Türk Tavlası (PWA)"
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <title>Klasik Türk Tavlası</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-hud">
+        <div class="brand-score">
+          <div class="score-pill score-pill--white" title="Oyuncu (Beyaz) Skoru">
+            <span class="chip-dot chip-dot--white"></span>
+            <span class="score-name">Siz</span>
+            <strong id="player-score">0</strong>
+            <span class="pip-badge" title="Kalan Pip">Pip <span id="player-pip">167</span></span>
+          </div>
+          <div class="match-meta">
+            <span id="hand-label">El #1</span>
+            <span class="match-target">Hedef: <strong id="match-target">5</strong></span>
+          </div>
+          <div class="score-pill score-pill--black" title="Yapay Zeka (Siyah) Skoru">
+            <span class="chip-dot chip-dot--black"></span>
+            <span class="score-name">YZ</span>
+            <strong id="ai-score">0</strong>
+            <span class="pip-badge" title="Kalan Pip">Pip <span id="ai-pip">167</span></span>
+          </div>
+        </div>
+
+        <div class="top-controls">
+          <label class="difficulty-wrap" aria-label="Yapay Zeka Seviyesi">
+            <select id="difficulty-select" class="hud-select">
+              <option value="easy">Kolay</option>
+              <option value="medium" selected>Orta</option>
+              <option value="hard">Zor (Expectiminimax)</option>
+            </select>
+          </label>
+          <button id="install-pwa-btn" type="button" class="hud-btn hud-btn--install" hidden title="Uygulamayı Telefona/Bilgisayara Kur">
+            📲 Kur
+          </button>
+          <button id="rules-btn" type="button" class="icon-btn" title="Kurallar ve Kısayollar" aria-label="Kurallar">
+            ?
+          </button>
+          <button id="settings-btn" type="button" class="icon-btn" title="Ayarlar ve İstatistikler" aria-label="Ayarlar">
+            ⚙
+          </button>
+          <button id="new-match-btn" type="button" class="hud-btn hud-btn--ghost" title="Yeni Seri Başlat">
+            Yeni Seri
+          </button>
+        </div>
+      </header>
+
+      <div id="status-banner" class="status-banner" aria-live="polite">
+        Tavla hazırlanıyor...
+      </div>
+
+      <main class="board-stage">
+        <div id="tavla-board-root" aria-label="Türk Tavlası Tahtası"></div>
+      </main>
+
+      <footer class="bottom-bar">
+        <button id="undo-btn" type="button" class="action-btn action-btn--secondary" disabled>
+          ↺ Geri Al <kbd class="kbd-hint">Z</kbd>
+        </button>
+        <button id="roll-btn" type="button" class="action-btn action-btn--primary">
+          Zar At <kbd class="kbd-hint">Space</kbd>
+        </button>
+        <button id="confirm-btn" type="button" class="action-btn action-btn--confirm" disabled>
+          ✓ Turu Bitir <kbd class="kbd-hint">Space</kbd>
+        </button>
+      </footer>
+    </div>
+
+    <!-- Settings & Stats Dialog -->
+    <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-title">
+      <div class="dialog-card">
+        <header class="dialog-header">
+          <h1 id="settings-title">Ayarlar ve İstatistikler</h1>
+          <form method="dialog">
+            <button type="submit" class="dialog-close" aria-label="Kapat">✕</button>
+          </form>
+        </header>
+        <div class="dialog-body">
+          <div class="setting-row">
+            <label for="match-target-select">Seri Hedefi (Puan)</label>
+            <select id="match-target-select" class="hud-select">
+              <option value="1">Tek El (1 Puan)</option>
+              <option value="3">3 Puan</option>
+              <option value="5" selected>5 Puan</option>
+              <option value="7">7 Puan</option>
+            </select>
+          </div>
+          <label class="setting-row setting-check">
+            <span>Ses Efektleri (Web Audio)</span>
+            <input id="sound-toggle" type="checkbox" checked />
+          </label>
+          <label class="setting-row setting-check">
+            <span>Dokunsal Titreşim (Mobil)</span>
+            <input id="haptics-toggle" type="checkbox" checked />
+          </label>
+          <label class="setting-row setting-check">
+            <span>Otomatik Tur Bitir</span>
+            <input id="auto-end-toggle" type="checkbox" />
+          </label>
+
+          <hr class="dialog-divider" />
+          <h2 class="dialog-subtitle">İstatistikler</h2>
+          <div id="stats-summary"></div>
+          <div class="dialog-actions">
+            <button id="reset-stats-btn" type="button" class="hud-btn hud-btn--danger">
+              İstatistikleri Sıfırla
+            </button>
+            <form method="dialog">
+              <button type="submit" class="hud-btn" autofocus>Tamam</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Rules & Shortcuts Dialog -->
+    <dialog id="rules-dialog" closedby="any" aria-labelledby="rules-title">
+      <div class="dialog-card">
+        <header class="dialog-header">
+          <h1 id="rules-title">Klasik Türk Tavlası Kuralları</h1>
+          <form method="dialog">
+            <button type="submit" class="dialog-close" aria-label="Kapat">✕</button>
+          </form>
+        </header>
+        <div class="dialog-body rules-list">
+          <ul>
+            <li><strong>Açılış:</strong> İlk elde iki taraf tek zar atar; büyük atan ortadaki 2 zarla oyuna başlar (eşitse tekrar atılır). Sonraki ellerde bir önceki eli kazanan başlar.</li>
+            <li><strong>Zorunlu Tam &amp; Büyük Zar:</strong> Mümkün olan en fazla sayıda zar oynanmalıdır. Sadece 1 zar oynanabiliyorsa büyük zar zorunludur.</li>
+            <li><strong>Kırık Pul &amp; Mars:</strong> Kırık pulunuz varsa önce onu oyuna sokmalısınız. Rakip hiç pul toplayamadan bitirirseniz <strong>Mars (2 Puan)</strong> kazanırsınız.</li>
+            <li><strong>Akıllı Kombo &amp; Savurma:</strong> Tahtayı parmağınızla/fareyle savurarak zar atabilir, parlayan kombo hedeflere tek dokunuşla atlayabilirsiniz.</li>
+            <li><strong>PC Kısayolları:</strong> <kbd>Space</kbd> (Zar At / Turu Bitir), <kbd>Z</kbd> veya <kbd>Backspace</kbd> (Son Zarı Geri Al), <kbd>Esc</kbd> (Seçimi İptal Et).</li>
+          </ul>
+          <div class="dialog-actions">
+            <form method="dialog">
+              <button type="submit" class="hud-btn" autofocus>Anladım</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Hand / Match Result Dialog -->
+    <dialog id="result-dialog" closedby="none" aria-labelledby="result-title">
+      <div class="dialog-card">
+        <header class="dialog-header">
+          <h1 id="result-title">El Bitti</h1>
+        </header>
+        <div class="dialog-body">
+          <p id="result-body" class="result-text"></p>
+          <div class="dialog-actions">
+            <button id="next-hand-btn" type="button" class="action-btn action-btn--primary" autofocus>
+              Sonraki El
+            </button>
+            <button id="new-match-result-btn" type="button" class="action-btn action-btn--secondary">
+              Yeni Seri Başlat
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

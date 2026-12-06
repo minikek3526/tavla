@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#3b1f12"/>
+  <rect x="36" y="36" width="440" height="440" rx="64" fill="#1e422b" stroke="#d4a64a" stroke-width="14"/>
+  <polygon points="88,44 152,44 120,220" fill="#8f261b"/>
+  <polygon points="168,44 232,44 200,220" fill="#f3e4c3"/>
+  <polygon points="280,44 344,44 312,220" fill="#8f261b"/>
+  <polygon points="360,44 424,44 392,220" fill="#f3e4c3"/>
+  <polygon points="88,468 152,468 120,292" fill="#f3e4c3"/>
+  <polygon points="168,468 232,468 200,292" fill="#8f261b"/>
+  <polygon points="280,468 344,468 312,292" fill="#f3e4c3"/>
+  <polygon points="360,468 424,468 392,292" fill="#8f261b"/>
+  <rect x="246" y="36" width="20" height="440" fill="#4b2513"/>
+  <g transform="translate(175 215) rotate(-14)">
+    <rect x="-42" y="-42" width="84" height="84" rx="18" fill="#fbf6eb" stroke="#9e8a64" stroke-width="4"/>
+    <circle cx="-20" cy="-20" r="8" fill="#1f1712"/>
+    <circle cx="20" cy="20" r="8" fill="#1f1712"/>
+    <circle cx="0" cy="0" r="8" fill="#1f1712"/>
+  </g>
+  <g transform="translate(335 280) rotate(16)">
+    <rect x="-42" y="-42" width="84" height="84" rx="18" fill="#fbf6eb" stroke="#9e8a64" stroke-width="4"/>
+    <circle cx="-20" cy="-20" r="8" fill="#1f1712"/>
+    <circle cx="20" cy="-20" r="8" fill="#1f1712"/>
+    <circle cx="-20" cy="20" r="8" fill="#1f1712"/>
+    <circle cx="20" cy="20" r="8" fill="#1f1712"/>
+    <circle cx="-20" cy="0" r="8" fill="#1f1712"/>
+    <circle cx="20" cy="0" r="8" fill="#1f1712"/>
+  </g>
+</svg>

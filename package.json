@@ -1,0 +1,20 @@
+{
+  "name": "turk-tavlasi-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Çevrimdışı yapay zekaya karşı Klasik Türk Tavlası (PWA)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run tests/rules.test.ts",
+    "test:fuzz": "vitest run tests/fuzzSimulation.test.ts",
+    "test:all": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}
